@@ -4,9 +4,8 @@ name: Relógio da postagem
 
 on:
   workflow_dispatch:        # ligar na mão (e o próprio relógio se religa a cada ~5h30)
-  # DESLIGADO: tirar o "#" das 2 linhas abaixo quando houver reels aprovados na fila e o dono autorizar
-  # schedule:
-  #   - cron: "23 * * * *"    # reserva: se o relógio parar, um destes o religa
+  schedule:                 # ligado em 28/12/2026 com autorização do dono
+    - cron: "23 * * * *"    # reserva: se o relógio parar, um destes o religa
 
 concurrency:
   group: relogio            # só 1 relógio por vez; os disparos extras esperam na fila
@@ -25,7 +24,7 @@ jobs:
       IG_NUVEM: "1"
       IG_MODO: facebook
       # HORARIOS: "08:00,11:30,14:00,18:00,21:00"   # descomente para mudar os horários
-      COMECA_EM: "2099-01-01T00:00"   # lancamento: horarios anteriores nao sao recuperados
+      COMECA_EM: "2026-12-29T08:00"   # lancamento: horarios anteriores nao sao recuperados
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       GH_TOKEN: ${{ github.token }}
